@@ -1,0 +1,30 @@
+[package]
+name = "clientcert"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "RFC 9440 Client-Cert / Client-Cert-Chain HTTP header fields: parse, emit, sanitize, plus a Tower layer for mTLS behind reverse proxies"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yilmazmurad/clientcert"
+readme = "README.md"
+keywords = ["rfc9440", "mtls", "client-certificate", "tower", "http"]
+categories = ["web-programming::http-server", "network-programming", "authentication"]
+publish = false
+
+[features]
+default = ["tower"]
+tower = ["dep:tower-layer", "dep:tower-service", "dep:pin-project-lite"]
+
+[dependencies]
+http = "1"
+tower-layer = { version = "0.3", optional = true }
+tower-service = { version = "0.3", optional = true }
+pin-project-lite = { version = "0.2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[example]]
+name = "proxy_and_backend"
+required-features = ["tower"]
